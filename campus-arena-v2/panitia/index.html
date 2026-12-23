@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasbor Panitia — CAMPUS ARENA</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-top">
+        <a href="../index.html" class="brand">CAMPUS ARENA</a>
+        <p class="sidebar-role">Panel Panitia</p>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active">Ringkasan</a>
+          <a href="#verifikasi" class="sidebar-link">Verifikasi Tim</a>
+          <a href="#kelola-jadwal" class="sidebar-link">Kelola Jadwal</a>
+          <a href="../jadwal.html" class="sidebar-link">Hasil Pertandingan</a>
+          <a href="#" class="sidebar-link">Pengaturan</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>Panitia · </span>
+        <a href="../index.html" class="logout-link">Keluar</a>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <h1 class="admin-title">Dasbor Panitia</h1>
+        <button type="button" class="btn btn-primary" id="openAddModalBtn">Tambah Jadwal</button>
+      </header>
+
+      <!-- Kartu Statistik -->
+      <section class="stats-grid" aria-label="Statistik Pendaftaran">
+        <article class="stat-card">
+          <span class="stat-label">Total tim</span>
+          <p class="stat-value" id="statTotal">29</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Menunggu verifikasi</span>
+          <p class="stat-value" id="statPending">18</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Terverifikasi</span>
+          <p class="stat-value" id="statVerified">11</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Jadwal terisi</span>
+          <p class="stat-value" id="statSchedules">02</p>
+        </article>
+      </section>
+
+      <!-- Tabel Verifikasi Tim -->
+      <section id="verifikasi" class="admin-section">
+        <h2 class="admin-section-title">Verifikasi Tim</h2>
+
+        <div class="table-wrapper">
+          <table class="schedule-table admin-table">
+            <thead>
+              <tr>
+                <th>Nama tim</th>
+                <th>Asal kampus</th>
+                <th>Cabang</th>
+                <th>Berkas</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="verifikasiBody">
+              <tr data-status="pending">
+                <td class="team-name">DUAPETAKA</td>
+                <td>Universitas Brawijaya</td>
+                <td>Mobile Legends</td>
+                <td>Lengkap</td>
+                <td><span class="badge-pill badge-pending status-cell">Menunggu</span></td>
+                <td>
+                  <div class="action-group">
+                    <button type="button" class="btn-xs btn-approve">Setujui</button>
+                    <button type="button" class="btn-xs btn-reject">Tolak</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="pending">
+                <td class="team-name">STARBLOOM</td>
+                <td>Universitas Indonesia</td>
+                <td>Valorant</td>
+                <td>Lengkap</td>
+                <td><span class="badge-pill badge-pending status-cell">Menunggu</span></td>
+                <td>
+                  <div class="action-group">
+                    <button type="button" class="btn-xs btn-approve">Setujui</button>
+                    <button type="button" class="btn-xs btn-reject">Tolak</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="pending">
+                <td class="team-name">SUNFLOWERS</td>
+                <td>Universitas Telkom Indonesia</td>
+                <td>Free Fire</td>
+                <td>Kurang</td>
+                <td><span class="badge-pill badge-pending status-cell">Menunggu</span></td>
+                <td>
+                  <div class="action-group">
+                    <button type="button" class="btn-xs btn-approve">Setujui</button>
+                    <button type="button" class="btn-xs btn-reject">Tolak</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tabel Kelola Jadwal -->
+      <section id="kelola-jadwal" class="admin-section">
+        <h2 class="admin-section-title">Kelola Jadwal</h2>
+
+        <div class="table-wrapper">
+          <table class="schedule-table admin-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Waktu</th>
+                <th>Cabang</th>
+                <th>Pertandingan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminScheduleBody">
+              <tr data-date="10/12/2026" data-time="14.00" data-game="Mobile Legends" data-round="Penyisihan" data-teama="Tim A" data-teamb="Tim B" data-status="Terjadwal">
+                <td class="cell-date">10/12/2026</td>
+                <td class="cell-time">14.00</td>
+                <td class="cell-game">Mobile Legends</td>
+                <td class="team-name cell-match">Tim A vs Tim B</td>
+                <td><span class="status-badge cell-status">Terjadwal</span></td>
+                <td><button type="button" class="btn-xs btn-detail btn-edit-schedule">Edit</button></td>
+              </tr>
+              <tr data-date="08/12/2026" data-time="16.00" data-game="Valorant" data-round="Penyisihan" data-teama="Tim C" data-teamb="Tim D" data-status="Terjadwal">
+                <td class="cell-date">08/12/2026</td>
+                <td class="cell-time">16.00</td>
+                <td class="cell-game">Valorant</td>
+                <td class="team-name cell-match">Tim C vs Tim D</td>
+                <td><span class="status-badge cell-status">Terjadwal</span></td>
+                <td><button type="button" class="btn-xs btn-detail btn-edit-schedule">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Tambah / Edit Jadwal -->
+  <div class="modal-overlay" id="scheduleModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Tambah Jadwal</h2>
+          <p class="modal-subtitle" id="modalSubtitle">Buat jadwal pertandingan dengan menentukan cabang, pasangan tim, dan waktu mulai.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form class="modal-form" id="scheduleForm">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="modalGame">Cabang lomba</label>
+            <div class="select-wrap">
+              <select id="modalGame">
+                <option value="Mobile Legends">Mobile Legends</option>
+                <option value="Valorant">Valorant</option>
+                <option value="Free Fire">Free Fire</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalRound">Babak</label>
+            <div class="select-wrap">
+              <select id="modalRound">
+                <option value="Penyisihan">Penyisihan</option>
+                <option value="Perempat Final">Perempat Final</option>
+                <option value="Semifinal">Semifinal</option>
+                <option value="Final">Final</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalTeamA">Tim pertama</label>
+            <input type="text" id="modalTeamA" placeholder="Contoh: Tim A" required />
+          </div>
+
+          <div class="form-group">
+            <label for="modalTeamB">Tim kedua</label>
+            <input type="text" id="modalTeamB" placeholder="Contoh: Tim B" required />
+          </div>
+
+          <div class="form-group">
+            <label for="modalDate">Tanggal</label>
+            <input type="text" id="modalDate" placeholder="DD/MM/YYYY" required />
+          </div>
+
+          <div class="form-group">
+            <label for="modalTime">Jam mulai (WIB)</label>
+            <input type="text" id="modalTime" placeholder="JJ.MM" required />
+          </div>
+
+          <div class="form-group form-span-2">
+            <label for="modalStatus">Status</label>
+            <div class="select-wrap">
+              <select id="modalStatus">
+                <option value="Terjadwal">Terjadwal</option>
+                <option value="Berlangsung">Berlangsung</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark-action" id="cancelModalBtn">Batal</button>
+          <button type="submit" class="btn btn-primary" id="saveScheduleBtn">Simpan jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================
+    // 1. Interaksi Verifikasi Tim (Setujui/Tolak/Reset)
+    // =========================================
+    const verifikasiBody = document.getElementById('verifikasiBody');
+    const statPendingEl = document.getElementById('statPending');
+    const statVerifiedEl = document.getElementById('statVerified');
+
+    function updateVerificationStats(prevStatus, nextStatus) {
+      let pending = parseInt(statPendingEl.textContent, 10) || 0;
+      let verified = parseInt(statVerifiedEl.textContent, 10) || 0;
+
+      if (prevStatus === 'pending') pending = Math.max(0, pending - 1);
+      if (prevStatus === 'approved') verified = Math.max(0, verified - 1);
+
+      if (nextStatus === 'pending') pending += 1;
+      if (nextStatus === 'approved') verified += 1;
+
+      statPendingEl.textContent = pending;
+      statVerifiedEl.textContent = verified;
+    }
+
+    function renderActionButtons(group, status) {
+      if (status === 'pending') {
+        group.innerHTML = `
+          <button type="button" class="btn-xs btn-approve">Setujui</button>
+          <button type="button" class="btn-xs btn-reject">Tolak</button>
+        `;
+      } else {
+        group.innerHTML = `
+          <button type="button" class="btn-xs btn-reset">Ubah Status</button>
+        `;
+      }
+    }
+
+    verifikasiBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      const row = btn.closest('tr');
+      const statusCell = row.querySelector('.status-cell');
+      const actionGroup = row.querySelector('.action-group');
+      const prevStatus = row.dataset.status || 'pending';
+
+      if (btn.classList.contains('btn-approve')) {
+        row.dataset.status = 'approved';
+        statusCell.textContent = 'Terverifikasi';
+        statusCell.className = 'badge-pill badge-approved status-cell';
+        renderActionButtons(actionGroup, 'approved');
+        updateVerificationStats(prevStatus, 'approved');
+      } else if (btn.classList.contains('btn-reject')) {
+        row.dataset.status = 'rejected';
+        statusCell.textContent = 'Ditolak';
+        statusCell.className = 'badge-pill badge-rejected status-cell';
+        renderActionButtons(actionGroup, 'rejected');
+        updateVerificationStats(prevStatus, 'rejected');
+      } else if (btn.classList.contains('btn-reset')) {
+        row.dataset.status = 'pending';
+        statusCell.textContent = 'Menunggu';
+        statusCell.className = 'badge-pill badge-pending status-cell';
+        renderActionButtons(actionGroup, 'pending');
+        updateVerificationStats(prevStatus, 'pending');
+      }
+    });
+
+    // =========================================
+    // 2. Modal Tambah & Edit Jadwal
+    // =========================================
+    const modal = document.getElementById('scheduleModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const saveScheduleBtn = document.getElementById('saveScheduleBtn');
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const scheduleForm = document.getElementById('scheduleForm');
+    const adminScheduleBody = document.getElementById('adminScheduleBody');
+    const statSchedulesEl = document.getElementById('statSchedules');
+
+    const inputGame = document.getElementById('modalGame');
+    const inputRound = document.getElementById('modalRound');
+    const inputTeamA = document.getElementById('modalTeamA');
+    const inputTeamB = document.getElementById('modalTeamB');
+    const inputDate = document.getElementById('modalDate');
+    const inputTime = document.getElementById('modalTime');
+    const inputStatus = document.getElementById('modalStatus');
+
+    let editingRow = null;
+
+    function updateScheduleCount() {
+      const count = adminScheduleBody.querySelectorAll('tr').length;
+      statSchedulesEl.textContent = String(count).padStart(2, '0');
+    }
+
+    function openModal() {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      editingRow = null;
+    }
+
+    // Mode Tambah Jadwal
+    openAddModalBtn.addEventListener('click', () => {
+      editingRow = null;
+      modalTitle.textContent = 'Tambah Jadwal';
+      modalSubtitle.textContent = 'Buat jadwal pertandingan dengan menentukan cabang, pasangan tim, dan waktu mulai.';
+      saveScheduleBtn.textContent = 'Simpan jadwal';
+
+      inputGame.value = 'Mobile Legends';
+      inputRound.value = 'Penyisihan';
+      inputTeamA.value = 'DUAPETAKA';
+      inputTeamB.value = 'STARBLOOM';
+      inputDate.value = '15/12/2026';
+      inputTime.value = '15.00';
+      inputStatus.value = 'Terjadwal';
+
+      openModal();
+    });
+
+    // Mode Edit Jadwal (delegation supaya baris baru juga bisa diedit)
+    adminScheduleBody.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.btn-edit-schedule');
+      if (!editBtn) return;
+
+      editingRow = editBtn.closest('tr');
+      modalTitle.textContent = 'Edit Jadwal';
+      modalSubtitle.textContent = 'Perbarui detail pertandingan lalu simpan perubahan.';
+      saveScheduleBtn.textContent = 'Simpan perubahan';
+
+      inputGame.value = editingRow.dataset.game || 'Mobile Legends';
+      inputRound.value = editingRow.dataset.round || 'Penyisihan';
+      inputTeamA.value = editingRow.dataset.teama || '';
+      inputTeamB.value = editingRow.dataset.teamb || '';
+      inputDate.value = editingRow.dataset.date || '';
+      inputTime.value = editingRow.dataset.time || '';
+      inputStatus.value = editingRow.dataset.status || 'Terjadwal';
+
+      openModal();
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    scheduleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const game = inputGame.value;
+      const round = inputRound.value;
+      const teamA = inputTeamA.value.trim();
+      const teamB = inputTeamB.value.trim();
+      const date = inputDate.value.trim() || '-';
+      const time = inputTime.value.trim() || '-';
+      const status = inputStatus.value;
+
+      if (editingRow) {
+        // Update baris yang sedang diedit
+        editingRow.dataset.game = game;
+        editingRow.dataset.round = round;
+        editingRow.dataset.teama = teamA;
+        editingRow.dataset.teamb = teamB;
+        editingRow.dataset.date = date;
+        editingRow.dataset.time = time;
+        editingRow.dataset.status = status;
+
+        editingRow.querySelector('.cell-date').textContent = date;
+        editingRow.querySelector('.cell-time').textContent = time;
+        editingRow.querySelector('.cell-game').textContent = game;
+        editingRow.querySelector('.cell-match').textContent = `${teamA} vs ${teamB}`;
+        editingRow.querySelector('.cell-status').textContent = status;
+      } else {
+        // Tambah baris baru
+        const tr = document.createElement('tr');
+        tr.dataset.game = game;
+        tr.dataset.round = round;
+        tr.dataset.teama = teamA;
+        tr.dataset.teamb = teamB;
+        tr.dataset.date = date;
+        tr.dataset.time = time;
+        tr.dataset.status = status;
+
+        tr.innerHTML = `
+          <td class="cell-date">${date}</td>
+          <td class="cell-time">${time}</td>
+          <td class="cell-game">${game}</td>
+          <td class="team-name cell-match">${teamA} vs ${teamB}</td>
+          <td><span class="status-badge cell-status">${status}</span></td>
+          <td><button type="button" class="btn-xs btn-detail btn-edit-schedule">Edit</button></td>
+        `;
+        adminScheduleBody.appendChild(tr);
+        updateScheduleCount();
+      }
+
+      closeModal();
+    });
+  </script>
+</body>
+</html>

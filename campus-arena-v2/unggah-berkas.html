@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unggah Berkas — Pendaftaran Tim CAMPUS ARENA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html#beranda" class="brand">CAMPUS ARENA</a>
+
+      <nav class="nav-links">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#cabang">Cabang Lomba</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="pendaftaran.html" class="active">Pendaftaran</a>
+      </nav>
+
+      <a href="pendaftaran.html" class="btn btn-primary">Daftarkan Tim</a>
+    </div>
+  </header>
+
+  <main class="reg-page">
+    <div class="container">
+      <h1 class="reg-heading">Pendaftaran Tim</h1>
+      <p class="reg-sub">Lengkapi dokumen tim sebelum melanjutkan ke konfirmasi.</p>
+
+      <!-- Stepper -->
+      <div class="stepper" role="tablist" aria-label="Tahapan Pendaftaran">
+        <a href="pendaftaran.html" class="step-pill">1 Data Tim</a>
+        <a href="pendaftaran.html" class="step-pill">2 Anggota</a>
+        <span class="step-pill active">3 Berkas</span>
+        <a href="konfirmasi.html" class="step-pill">4 Konfirmasi</a>
+      </div>
+
+      <!-- Layout Unggah Berkas + Ringkasan -->
+      <div class="reg-layout">
+        <section class="reg-form-card upload-card">
+          <h2 class="form-block-title upload-main-title">Unggah Berkas</h2>
+          <p class="upload-instruction">
+            Unggah KTM atau KTMA yang masih berlaku untuk tiap pemain dan satu bukti pembayaran tim.
+          </p>
+
+          <div class="upload-list">
+            <div class="upload-row">
+              <div class="upload-info">
+                <span class="upload-title">KTM / KTMA pemain 1</span>
+                <span class="upload-status" data-default="ElMakarov · Belum diunggah">ElMakarov · Belum diunggah</span>
+              </div>
+              <label class="upload-btn">
+                Pilih berkas
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="upload-row">
+              <div class="upload-info">
+                <span class="upload-title">KTM / KTMA pemain 2</span>
+                <span class="upload-status" data-default="Lalamop · Belum diunggah">Lalamop · Belum diunggah</span>
+              </div>
+              <label class="upload-btn">
+                Pilih berkas
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="upload-row">
+              <div class="upload-info">
+                <span class="upload-title">KTM / KTMA pemain 3</span>
+                <span class="upload-status" data-default="ElMenip · Belum diunggah">ElMenip · Belum diunggah</span>
+              </div>
+              <label class="upload-btn">
+                Pilih berkas
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="upload-row">
+              <div class="upload-info">
+                <span class="upload-title">KTM / KTMA pemain 4</span>
+                <span class="upload-status" data-default="wwxkor · Belum diunggah">wwxkor · Belum diunggah</span>
+              </div>
+              <label class="upload-btn">
+                Pilih berkas
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="upload-row">
+              <div class="upload-info">
+                <span class="upload-title">KTM / KTMA pemain 5</span>
+                <span class="upload-status" data-default="Elalalol · Belum diunggah">Elalalol · Belum diunggah</span>
+              </div>
+              <label class="upload-btn">
+                Pilih berkas
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="upload-row">
+              <div class="upload-info">
+                <span class="upload-title">Bukti pembayaran tim</span>
+                <span class="upload-status" data-default="Belum diunggah">Belum diunggah</span>
+              </div>
+              <label class="upload-btn">
+                Pilih berkas
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="upload-actions">
+            <div class="upload-actions-left">
+              <a href="pendaftaran.html" class="btn btn-dark-action">Kembali</a>
+              <button type="button" class="btn btn-dark-action" id="saveDraftBtn">Simpan draf</button>
+            </div>
+            <a href="konfirmasi.html" class="btn btn-primary btn-next">Lanjut: Konfirmasi</a>
+          </div>
+        </section>
+
+        <!-- Ringkasan -->
+        <aside class="summary-card">
+          <h2 class="summary-title">Ringkasan</h2>
+
+          <div class="summary-item">
+            <span class="summary-label">Nama tim</span>
+            <p class="summary-value">DUAPETAKA</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Asal kampus</span>
+            <p class="summary-value">Universitas Brawijaya</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Cabang</span>
+            <p class="summary-value">Mobile Legends</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Biaya pendaftaran</span>
+            <p class="summary-value">Rp200.000</p>
+          </div>
+
+          <div class="summary-box">
+            <span class="summary-label">Syarat peserta</span>
+            <p class="summary-desc">Seluruh anggota mahasiswa aktif dengan KTM / KTMA yang berlaku.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>CAMPUS ARENA · Kontak panitia: 0821654489755</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.upload-row').forEach(row => {
+      const input = row.querySelector('input[type="file"]');
+      const statusEl = row.querySelector('.upload-status');
+      const defaultText = statusEl.dataset.default;
+
+      input.addEventListener('change', () => {
+        if (input.files && input.files.length > 0) {
+          statusEl.textContent = `Terpilih: ${input.files[0].name}`;
+          statusEl.classList.add('is-selected');
+        } else {
+          statusEl.textContent = defaultText;
+          statusEl.classList.remove('is-selected');
+        }
+      });
+    });
+
+    document.getElementById('saveDraftBtn').addEventListener('click', () => {
+      alert('Draf berkas tersimpan secara lokal.');
+    });
+  </script>
+</body>
+</html>

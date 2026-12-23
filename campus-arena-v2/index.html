@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMPUS ARENA — Turnamen Esports Antar Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html#beranda" class="brand">CAMPUS ARENA</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#cabang">Cabang Lomba</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+      </nav>
+
+      <a href="pendaftaran.html" class="btn btn-primary">Daftarkan Tim</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-event">[TANGGAL EVENT] · [KAMPUS PENYELENGGARA]</span>
+          <h1>Bertanding untuk kampusmu.</h1>
+          <p class="hero-desc">
+            Turnamen esports antar mahasiswa. Daftarkan tim, pantau jadwal pertandingan, dan lihat hasilnya dalam satu tempat.
+          </p>
+          <div class="hero-actions">
+            <a href="pendaftaran.html" class="btn btn-primary">Daftarkan Tim</a>
+            <a href="jadwal.html" class="btn btn-outline">Lihat Jadwal</a>
+          </div>
+        </div>
+
+        <aside class="status-card">
+          <span class="status-label">Status pendaftaran</span>
+          <h2 class="status-title">Dibuka</h2>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 58%;"></div>
+          </div>
+          <p class="slot-text"><strong>29</strong> dari 50 slot tim terisi</p>
+          <p class="deadline-text">Penutupan: 5 Desember 2026</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Cabang Lomba -->
+    <section id="cabang" class="section">
+      <div class="container">
+        <h2 class="section-title">Cabang Lomba</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill">5 vs 5</span>
+            <h3>Mobile Legends</h3>
+            <p class="card-meta">Biaya: 200.000 / tim</p>
+            <a href="pendaftaran.html" class="btn btn-secondary">Daftar cabang ini</a>
+          </article>
+
+          <article class="card">
+            <span class="pill">5 vs 5</span>
+            <h3>Valorant</h3>
+            <p class="card-meta">Biaya: 300.000 / tim</p>
+            <a href="pendaftaran.html" class="btn btn-secondary">Daftar cabang ini</a>
+          </article>
+
+          <article class="card">
+            <span class="pill">4 vs 4</span>
+            <h3>Free Fire</h3>
+            <p class="card-meta">Biaya: 150.000 / tim</p>
+            <a href="pendaftaran.html" class="btn btn-secondary">Daftar cabang ini</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadwal Pertandingan -->
+    <section id="jadwal" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Jadwal Pertandingan</h2>
+          <div class="filter-group" id="scheduleFilters">
+            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="filter-btn" data-filter="Mobile Legends">Mobile Legends</button>
+            <button type="button" class="filter-btn" data-filter="Valorant">Valorant</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Waktu</th>
+                <th>Cabang</th>
+                <th>Babak</th>
+                <th>Pertandingan</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody">
+              <tr data-game="Mobile Legends">
+                <td>9-13 Desember 2026</td>
+                <td>15.15 WIB</td>
+                <td>Mobile Legends</td>
+                <td>Penyisihan</td>
+                <td>Tim A vs Tim B</td>
+                <td><span class="status-badge">Akan datang</span></td>
+              </tr>
+              <tr data-game="Valorant">
+                <td>7-13 Desember 2026</td>
+                <td>15.00 WIB sd 18.00 WIB</td>
+                <td>Valorant</td>
+                <td>Penyisihan</td>
+                <td>Tim C vs Tim D</td>
+                <td><span class="status-badge">Akan datang</span></td>
+              </tr>
+              <tr data-game="Free Fire">
+                <td>3-29 Desember 2026</td>
+                <td>18.00 WIB</td>
+                <td>Free Fire</td>
+                <td>Semifinal</td>
+                <td>Tim E vs Tim F</td>
+                <td><span class="status-badge">Akan datang</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Pendaftaran -->
+    <section id="pendaftaran" class="section">
+      <div class="container">
+        <h2 class="section-title">Alur Pendaftaran</h2>
+        <div class="grid-4">
+          <article class="card step-card">
+            <span class="step-num">01</span>
+            <p class="step-text">Pilih cabang lomba</p>
+          </article>
+
+          <article class="card step-card">
+            <span class="step-num">02</span>
+            <p class="step-text">Isi data tim &amp; anggota</p>
+          </article>
+
+          <article class="card step-card">
+            <span class="step-num">03</span>
+            <p class="step-text">Unggah KTM &amp; bukti bayar</p>
+          </article>
+
+          <article class="card step-card">
+            <span class="step-num">04</span>
+            <p class="step-text">Verifikasi panitia</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Filter jadwal pertandingan
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('#scheduleBody tr');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        rows.forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.game === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // Highlight menu navbar sesuai section aktif saat scroll
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sections = document.querySelectorAll('section[id]');
+
+    function setActiveLink(id) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      let currentId = 'beranda';
+      const scrollPos = window.scrollY + 140;
+
+      sections.forEach(section => {
+        if (scrollPos >= section.offsetTop) {
+          currentId = section.getAttribute('id');
+        }
+      });
+
+      if (currentId === 'beranda' || currentId === 'cabang') {
+        setActiveLink(currentId);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Pertandingan — CAMPUS ARENA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html#beranda" class="brand">CAMPUS ARENA</a>
+
+      <nav class="nav-links">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#cabang">Cabang Lomba</a>
+        <a href="jadwal.html" class="active">Jadwal</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+      </nav>
+
+      <a href="pendaftaran.html" class="btn btn-primary">Daftarkan Tim</a>
+    </div>
+  </header>
+
+  <main class="sched-page">
+    <div class="container">
+      <span class="breadcrumb">CAMPUS ARENA / JADWAL</span>
+      <h1 class="sched-heading">Jadwal Pertandingan</h1>
+      <p class="sched-subtitle">Lihat tanggal, waktu, dan babak pertandingan untuk setiap cabang lomba.</p>
+
+      <div class="sched-toolbar">
+        <h2 class="sched-category-title" id="schedCategoryTitle">Semua cabang</h2>
+
+        <div class="sched-filter-group" id="schedPageFilters">
+          <button type="button" class="sched-filter-btn active" data-filter="all" data-title="Semua cabang">Semua</button>
+          <button type="button" class="sched-filter-btn" data-filter="Mobile Legends" data-title="Mobile Legends">Mobile Legends</button>
+          <button type="button" class="sched-filter-btn" data-filter="Valorant" data-title="Valorant">Valorant</button>
+          <button type="button" class="sched-filter-btn" data-filter="Free Fire" data-title="Free Fire">Free Fire</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="schedule-table sched-full-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Waktu (WIB)</th>
+              <th>Cabang</th>
+              <th>Babak</th>
+              <th>Pertandingan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="schedPageBody">
+            <tr data-game="Mobile Legends">
+              <td>10 Desember 2026</td>
+              <td>14.00</td>
+              <td>Mobile Legends</td>
+              <td>Penyisihan</td>
+              <td class="match-teams">Tim A vs Tim B</td>
+              <td><span class="status-badge">Akan datang</span></td>
+            </tr>
+            <tr data-game="Valorant">
+              <td>8 Desember 2026</td>
+              <td>16.00</td>
+              <td>Valorant</td>
+              <td>Penyisihan</td>
+              <td class="match-teams">Tim C vs Tim D</td>
+              <td><span class="status-badge">Akan datang</span></td>
+            </tr>
+            <tr data-game="Free Fire">
+              <td>12 Desember 2026</td>
+              <td>10.00</td>
+              <td>Free Fire</td>
+              <td>Semifinal</td>
+              <td class="match-teams">Tim E vs Tim F</td>
+              <td><span class="status-badge">Akan datang</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="sched-note">Semua waktu ditampilkan dalam WIB.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>CAMPUS ARENA · Kontak panitia: 0821654489755</p>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.sched-filter-btn');
+    const matchRows = document.querySelectorAll('#schedPageBody tr');
+    const categoryTitle = document.getElementById('schedCategoryTitle');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        categoryTitle.textContent = btn.dataset.title || filter;
+
+        matchRows.forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.game === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

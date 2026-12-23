@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Tim — CAMPUS ARENA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html#beranda" class="brand">CAMPUS ARENA</a>
+
+      <nav class="nav-links">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#cabang">Cabang Lomba</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="pendaftaran.html" class="active">Pendaftaran</a>
+      </nav>
+
+      <a href="pendaftaran.html" class="btn btn-primary">Daftarkan Tim</a>
+    </div>
+  </header>
+
+  <main class="reg-page">
+    <div class="container">
+      <h1 class="reg-heading">Pendaftaran Tim</h1>
+
+      <!-- Stepper -->
+      <div class="stepper" role="tablist" aria-label="Tahapan Pendaftaran">
+        <span class="step-pill active">1 Data Tim</span>
+        <span class="step-pill">2 Anggota</span>
+        <a href="unggah-berkas.html" class="step-pill">3 Berkas</a>
+        <a href="konfirmasi.html" class="step-pill">4 Konfirmasi</a>
+      </div>
+
+      <!-- Layout Form + Ringkasan -->
+      <div class="reg-layout">
+        <form class="reg-form-card" id="registrationForm">
+          <!-- Data Tim -->
+          <div class="form-block">
+            <h2 class="form-block-title">Data Tim</h2>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="teamName">Nama tim</label>
+                <input type="text" id="teamName" value="DUAPETAKA" placeholder="Masukkan nama tim" />
+              </div>
+
+              <div class="form-group">
+                <label for="campus">Asal kampus</label>
+                <input type="text" id="campus" value="Universitas Brawijaya" placeholder="Masukkan asal kampus" />
+              </div>
+
+              <div class="form-group">
+                <label for="gameSelect">Cabang lomba</label>
+                <div class="select-wrap">
+                  <select id="gameSelect">
+                    <option value="Mobile Legends" data-fee="Rp200.000" selected>Mobile Legends</option>
+                    <option value="Valorant" data-fee="Rp300.000">Valorant</option>
+                    <option value="Free Fire" data-fee="Rp150.000">Free Fire</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="captainName">Nama kapten</label>
+                <input type="text" id="captainName" value="Bowo Bianto" placeholder="Nama lengkap kapten" />
+              </div>
+
+              <div class="form-group">
+                <label for="captainEmail">Email kapten</label>
+                <input type="email" id="captainEmail" value="bowobianto@gmail.com" placeholder="nama@email.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="captainWa">WhatsApp kapten</label>
+                <input type="tel" id="captainWa" value="088884512365" placeholder="08xxxxxxxxxx" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Anggota Tim -->
+          <div class="form-block">
+            <h2 class="form-block-title">Anggota Tim</h2>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="player1">Pemain 1 (nickname / ID)</label>
+                <input type="text" id="player1" value="ElMakarov" placeholder="Nickname / ID Pemain 1" />
+              </div>
+
+              <div class="form-group">
+                <label for="player2">Pemain 2 (nickname / ID)</label>
+                <input type="text" id="player2" value="Lalamop" placeholder="Nickname / ID Pemain 2" />
+              </div>
+
+              <div class="form-group">
+                <label for="player3">Pemain 3 (nickname / ID)</label>
+                <input type="text" id="player3" value="ElMenip" placeholder="Nickname / ID Pemain 3" />
+              </div>
+
+              <div class="form-group">
+                <label for="player4">Pemain 4 (nickname / ID)</label>
+                <input type="text" id="player4" value="wwxkor" placeholder="Nickname / ID Pemain 4" />
+              </div>
+
+              <div class="form-group">
+                <label for="player5">Pemain 5 (nickname / ID)</label>
+                <input type="text" id="player5" value="Elalalol" placeholder="Nickname / ID Pemain 5" />
+              </div>
+
+              <div class="form-group">
+                <label for="subPlayer">Cadangan (opsional)</label>
+                <input type="text" id="subPlayer" placeholder="Nickname / ID Cadangan" />
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-actions">
+            <div class="upload-actions-left">
+              <a href="index.html" class="btn btn-dark-action">Kembali</a>
+            </div>
+            <a href="unggah-berkas.html" class="btn btn-primary btn-next">Lanjut: Unggah Berkas</a>
+          </div>
+        </form>
+
+        <!-- Ringkasan -->
+        <aside class="summary-card">
+          <h2 class="summary-title">Ringkasan</h2>
+
+          <div class="summary-item">
+            <span class="summary-label">Cabang</span>
+            <p class="summary-value" id="summaryGame">Mobile Legends</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Biaya pendaftaran</span>
+            <p class="summary-value" id="summaryFee">Rp200.000</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Syarat</span>
+            <p class="summary-desc">Seluruh anggota mahasiswa aktif dengan KTM / KTMA yang berlaku.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>CAMPUS ARENA · Kontak panitia: 0821654489755</p>
+    </div>
+  </footer>
+
+  <script>
+    const gameSelect = document.getElementById('gameSelect');
+    const summaryGame = document.getElementById('summaryGame');
+    const summaryFee = document.getElementById('summaryFee');
+
+    gameSelect.addEventListener('change', () => {
+      const selectedOption = gameSelect.options[gameSelect.selectedIndex];
+      summaryGame.textContent = selectedOption.value;
+      summaryFee.textContent = selectedOption.dataset.fee || '-';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Pendaftaran — Pendaftaran Tim CAMPUS ARENA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html#beranda" class="brand">CAMPUS ARENA</a>
+
+      <nav class="nav-links">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#cabang">Cabang Lomba</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="pendaftaran.html" class="active">Pendaftaran</a>
+      </nav>
+
+      <a href="pendaftaran.html" class="btn btn-primary">Daftarkan Tim</a>
+    </div>
+  </header>
+
+  <main class="reg-page">
+    <div class="container">
+      <h1 class="reg-heading">Pendaftaran Tim</h1>
+      <p class="reg-sub">Periksa kembali seluruh data pendaftaran sebelum dikirim ke panitia.</p>
+
+      <!-- Stepper -->
+      <div class="stepper" role="tablist" aria-label="Tahapan Pendaftaran">
+        <a href="pendaftaran.html" class="step-pill">1 Data Tim</a>
+        <a href="pendaftaran.html" class="step-pill">2 Anggota</a>
+        <a href="unggah-berkas.html" class="step-pill">3 Berkas</a>
+        <span class="step-pill active">4 Konfirmasi</span>
+      </div>
+
+      <!-- Layout Konfirmasi + Ringkasan -->
+      <div class="reg-layout">
+        <section class="reg-form-card confirm-card">
+          <h2 class="form-block-title upload-main-title">Konfirmasi Pendaftaran</h2>
+          <p class="upload-instruction">
+            Pastikan data tim, anggota, dan berkas sudah benar. Data tidak dapat diubah setelah pendaftaran dikirim.
+          </p>
+
+          <div class="confirm-section">
+            <h3 class="confirm-group-label">DATA TIM</h3>
+            <dl class="confirm-list">
+              <div class="confirm-row">
+                <dt>Nama tim</dt>
+                <dd>DUAPETAKA</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Asal kampus</dt>
+                <dd>Universitas Brawijaya</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Cabang lomba</dt>
+                <dd>Mobile Legends</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Nama kapten</dt>
+                <dd>Bowo Bianto</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Email kapten</dt>
+                <dd>bowobianto@gmail.com</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>WhatsApp kapten</dt>
+                <dd>088884512365</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="confirm-section">
+            <h3 class="confirm-group-label">ANGGOTA TIM</h3>
+            <dl class="confirm-list">
+              <div class="confirm-row">
+                <dt>Pemain 1</dt>
+                <dd>ElMakarov</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Pemain 2</dt>
+                <dd>Lalamop</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Pemain 3</dt>
+                <dd>ElMenip</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Pemain 4</dt>
+                <dd>wwxkor</dd>
+              </div>
+              <div class="confirm-row">
+                <dt>Pemain 5</dt>
+                <dd>Elalalol</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="upload-actions">
+            <div class="upload-actions-left">
+              <a href="unggah-berkas.html" class="btn btn-dark-action">Kembali</a>
+            </div>
+            <button type="button" class="btn btn-primary btn-next" id="submitRegBtn">Kirim Pendaftaran</button>
+          </div>
+        </section>
+
+        <!-- Ringkasan -->
+        <aside class="summary-card">
+          <h2 class="summary-title">Ringkasan</h2>
+
+          <div class="summary-item">
+            <span class="summary-label">Nama tim</span>
+            <p class="summary-value">DUAPETAKA</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Asal kampus</span>
+            <p class="summary-value">Universitas Brawijaya</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Cabang</span>
+            <p class="summary-value">Mobile Legends</p>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Biaya pendaftaran</span>
+            <p class="summary-value">Rp200.000</p>
+          </div>
+
+          <div class="summary-box">
+            <span class="summary-label">Syarat peserta</span>
+            <p class="summary-desc">Seluruh anggota mahasiswa aktif dengan KTM / KTMA yang berlaku.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>CAMPUS ARENA · Kontak panitia: 0821654489755</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('submitRegBtn').addEventListener('click', () => {
+      window.location.href = 'pendaftaran-berhasil.html';
+    });
+  </script>
+</body>
+</html>
